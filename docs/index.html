@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Royal Crown Salon — Premium Booking & Style Catalogue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="app-header no-print">
+    <div class="brand" onclick="navigate('home')">
+      <div class="brand-logo">RC</div>
+      <div class="brand-text">
+        <h1>Royal Crown Salon</h1>
+        <span>Premium Men's Grooming</span>
+      </div>
+    </div>
+    <nav class="desktop-nav">
+      <button data-nav="home" class="active" onclick="navigate('home')">Home</button>
+      <button data-nav="catalogue" onclick="navigate('haircuts')">Catalogue</button>
+      <button data-nav="booking" onclick="navigate('booking')">Book</button>
+      <button data-nav="offers" onclick="navigate('offers')">Offers</button>
+      <button data-nav="admin" onclick="navigate('admin')">Admin</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" title="Settings & Themes" onclick="openSettingsModal()">⚙</button>
+      <button class="icon-btn" title="WhatsApp" onclick="openWA('Hi! Appointment ke baare mein puchna hai.')">💬</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HOME ==================== -->
+    <section id="view-home" class="page-view active">
+      <div class="hero">
+        <div class="hero-badge">✦ Premium Men's Grooming Studio</div>
+        <h2>Apna <span class="gold-text">Signature Look</span> Book Karein</h2>
+        <p>102+ Haircuts, 52+ Beard Styles, 51+ Hair Colours & 50 Services — bina wait kiye seedhe apna slot book karein.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="navigate('booking')">📅 Book Appointment</button>
+          <a class="btn btn-outline" href="tel:+919999999999" onclick="toast('Calling salon: +91 99999 99999')">📞 Call Now</a>
+          <button class="btn btn-outline" onclick="navigate('haircuts')">✂️ Explore Hairstyles</button>
+          <button class="btn btn-outline" onclick="navigate('combo')">🧩 Build Combo</button>
+        </div>
+        <div class="hero-meta">
+          <span>🕒 Timing: <strong>09:00 – 21:00</strong></span>
+          <span>📍 Weekly Off: <strong>Tuesday</strong></span>
+          <span>🎁 Loyalty: <strong>5 Visits = Free Cut</strong></span>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-pill" onclick="navigate('haircuts')"><div><div class="num" id="stat-haircuts">102</div><div class="label">Haircuts</div></div><span>✂️</span></div>
+        <div class="stat-pill" onclick="navigate('beards')"><div><div class="num" id="stat-beards">52</div><div class="label">Beard Styles</div></div><span>🧔</span></div>
+        <div class="stat-pill" onclick="navigate('colours')"><div><div class="num" id="stat-colours">51</div><div class="label">Hair Colours</div></div><span>🎨</span></div>
+        <div class="stat-pill" onclick="navigate('services')"><div><div class="num" id="stat-services">50</div><div class="label">Services</div></div><span>✨</span></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>🔥 Today's Offers</h3><button class="see-all" onclick="navigate('offers')">Sab Dekhein →</button></div>
+        <div id="home-offers" class="h-scroll"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>✂️ Trending Haircuts</h3><button class="see-all" onclick="navigate('haircuts')">102 Styles →</button></div>
+        <div id="home-trending-hc" class="grid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>🧔 Popular Beard Styles</h3><button class="see-all" onclick="navigate('beards')">52 Styles →</button></div>
+        <div id="home-popular-bd" class="grid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>✨ Recommended Services</h3><button class="see-all" onclick="navigate('services')">50 Services →</button></div>
+        <div id="home-services" class="grid"></div>
+      </div>
+
+      <!-- Interactive Before & After Slider -->
+      <div class="section">
+        <div class="section-head"><h3>📸 Before & After Transformation</h3><button class="see-all" onclick="navigate('combo')">Book Same Look →</button></div>
+        <div class="ba-wrap">
+          <div class="ba-side ba-before"><div style="font-size:38px;">😐</div><strong>BEFORE</strong><span style="font-size:12px;color:var(--text-muted);">Untrimmed & Uneven Look</span></div>
+          <div id="ba-after" class="ba-side ba-after"><div style="font-size:38px;">😎</div><strong style="color:var(--gold-light);">AFTER</strong><span style="font-size:12px;">Mid Fade + Sharp Fade Beard (₹399)</span></div>
+          <div id="ba-divider" class="ba-divider"></div>
+          <span class="ba-label" style="left:10px;">AFTER</span><span class="ba-label" style="right:10px;">BEFORE</span>
+          <input type="range" min="5" max="95" value="50" class="ba-slider" oninput="updateBASlider(this.value)">
+        </div>
+      </div>
+
+      <!-- Find Your Style Banner -->
+      <div class="section">
+        <div class="loyalty-banner">
+          <h3>🪞 Find Your Perfect Style</h3>
+          <p style="margin:6px 0 12px;font-size:13px;color:var(--text-muted);">Apna face shape & hair type select karein aur instant matching haircut + beard recommendation payein (No paid AI).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-gold btn-sm" onclick="navigate('consult')">Start Consultation</button>
+            <button class="btn btn-outline btn-sm" onclick="navigate('spin')">🎡 Spin & Win</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loyalty Card -->
+      <div class="section">
+        <div class="loyalty-banner">
+          <div class="section-head" style="margin-bottom:2px;"><h3>🏆 Digital Loyalty Card</h3><button class="see-all" onclick="navigate('booking')">Book Visit →</button></div>
+          <p style="margin:0;font-size:13px;color:var(--text-muted);">5 completed paid visits par <strong>Free Haircut Reward!</strong></p>
+          <div class="stamps-row">
+            <div class="stamp filled">✓</div><div class="stamp filled">✓</div><div class="stamp">3</div><div class="stamp">4</div><div class="stamp">🎁</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>⭐ Customer Reviews</h3></div>
+        <div class="grid-2">
+          <div class="info-card"><div style="color:var(--gold-light);margin-bottom:4px;">★★★★★</div><p>"Bahut clean studio aur sharp skin fade. Online booking se time bach gaya!" — <strong>Rohit S.</strong></p></div>
+          <div class="info-card"><div style="color:var(--gold-light);margin-bottom:4px;">★★★★★</div><p>"Beard contouring aur hair spa ekdum premium tha." — <strong>Aman K.</strong></p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="contact-card">
+          <div><h3 style="margin:0 0 4px;color:var(--gold-light);">📞 Contact & Location</h3><p style="margin:0;font-size:13px;color:var(--text-muted);">Shop 12, Royal Plaza, Main Market, India</p></div>
+          <div style="display:flex;gap:8px;"><button class="btn btn-outline btn-sm" onclick="toast('Call: +91 99999 99999')">Call Now</button><button class="btn btn-whatsapp btn-sm" onclick="openWA('Hi! Salon appointment book karna hai.')">WhatsApp</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HAIRCUTS (102) ==================== -->
+    <section id="view-haircuts" class="page-view">
+      <div class="section-head"><h3>✂️ Haircut Catalogue</h3><span id="hc-total" class="offer-tag">102 Styles</span></div>
+      <div class="cat-tabs">
+        <button class="chip active" onclick="navigate('haircuts')">Haircuts (102)</button>
+        <button class="chip" onclick="navigate('beards')">Beard Styles (52)</button>
+        <button class="chip" onclick="navigate('colours')">Hair Colours (51)</button>
+        <button class="chip" onclick="navigate('services')">Services (50)</button>
+        <button class="chip" onclick="navigate('combo')">Combo Builder</button>
+      </div>
+      <div class="search-row">
+        <input id="hc-search" class="app-input" placeholder="Search haircut (Fade, Crop, Korean, Mullet...)" oninput="renderHaircuts(true)">
+        <button class="btn btn-outline btn-sm" onclick="var p=document.getElementById('hc-fpanel');p.style.display=p.style.display==='none'?'grid':'none'">⚙ Filters</button>
+      </div>
+      <div class="cat-tabs">
+        <button class="chip active" data-hc-tab="all" onclick="setHcTab('all')">All</button>
+        <button class="chip" data-hc-tab="trending" onclick="setHcTab('trending')">🔥 Trending</button>
+        <button class="chip" data-hc-tab="popular" onclick="setHcTab('popular')">⭐ Most Booked</button>
+        <button class="chip" data-hc-tab="new" onclick="setHcTab('new')">✨ New</button>
+        <button class="chip" data-hc-tab="favourites" onclick="setHcTab('favourites')">❤️ Favourites</button>
+      </div>
+      <div id="hc-fpanel" class="filter-panel" style="display:none;">
+        <select id="hc-category" class="app-select" onchange="hcFilterChange()"><option value="all">All Categories (39)</option></select>
+        <select id="hc-length" class="app-select" onchange="hcFilterChange()"><option value="all">Length: All</option><option>Short</option><option>Medium</option><option>Long</option></select>
+        <select id="hc-type" class="app-select" onchange="hcFilterChange()"><option value="all">Type: All</option><option>Straight</option><option>Wavy</option><option>Curly</option><option>Thick</option><option>Thin</option></select>
+        <select id="hc-maint" class="app-select" onchange="hcFilterChange()"><option value="all">Maint: All</option><option>Low</option><option>Medium</option><option>High</option></select>
+        <select id="hc-price" class="app-select" onchange="hcFilterChange()"><option value="0">Price: Any</option><option value="250">Under ₹250</option><option value="350">Under ₹350</option><option value="500">Under ₹500</option></select>
+        <button class="btn btn-outline btn-sm" onclick="resetHcFilters()">Reset</button>
+      </div>
+      <div id="hc-cmp-bar" class="compare-bar" style="display:none;"><span id="hc-cmp-text">0/2</span><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="clearCmp()">Clear</button><button class="btn btn-gold btn-sm" onclick="openCmpModal()">Compare</button></div></div>
+      <div class="img-notice">✅ Ab catalogue mein <strong>60 unique, verified real photos</strong> live hain (<strong>47 free Unsplash photos</strong> + <strong>13 local studio portraits</strong>)! Haircuts mein default <strong>28 unique looks</strong> bina repeat ke dikh rahe hain. Extra photos ke liye <strong>Admin → Upload Unique Photo</strong> use karein.</div>
+      <div class="cat-tabs" style="margin-bottom:8px;">
+        <button id="hc-unique-btn" class="chip active" onclick="toggleUniqueOnly('hc')">✨ Unique Studio Looks Only (No Repeat)</button>
+        <button class="chip" onclick="navigate('admin')">📤 Upload Custom Photos (Admin)</button>
+      </div>
+      <div id="hc-grid" class="grid"></div>
+      <div style="text-align:center;margin:18px 0;"><button id="hc-more" class="btn btn-outline" onclick="renderHaircuts(false);document.getElementById('hc-more').scrollIntoView({block:'center'})">Load More Styles ↓</button></div>
+    </section>
+
+    <!-- ==================== BEARDS (52) ==================== -->
+    <section id="view-beards" class="page-view">
+      <div class="section-head"><h3>🧔 Beard Style Catalogue</h3><span id="bd-total" class="offer-tag">52 Styles</span></div>
+      <div class="cat-tabs">
+        <button class="chip" onclick="navigate('haircuts')">Haircuts (102)</button>
+        <button class="chip active" onclick="navigate('beards')">Beard Styles (52)</button>
+        <button class="chip" onclick="navigate('colours')">Hair Colours (51)</button>
+        <button class="chip" onclick="navigate('services')">Services (50)</button>
+        <button class="chip" onclick="navigate('combo')">Combo Builder</button>
+      </div>
+      <div id="bd-pair-bar" class="combo-strip" style="display:none;"><span>Paired Haircut: <strong id="bd-pair-text" style="color:var(--gold-light);"></strong></span><button class="btn btn-gold btn-sm" onclick="navigate('combo')">View Combo</button></div>
+      <div class="search-row"><input id="bd-search" class="app-input" placeholder="Search beard style (Fade, Boxed, Royal, Mustache...)" oninput="renderBeards(true)"></div>
+      <div class="cat-tabs">
+        <button class="chip active" data-bd-tag="all" onclick="setBdTag('all')">All</button>
+        <button class="chip" data-bd-tag="short" onclick="setBdTag('short')">Short</button>
+        <button class="chip" data-bd-tag="medium" onclick="setBdTag('medium')">Medium</button>
+        <button class="chip" data-bd-tag="long" onclick="setBdTag('long')">Long</button>
+        <button class="chip" data-bd-tag="designer" onclick="setBdTag('designer')">Designer</button>
+        <button class="chip" data-bd-tag="professional" onclick="setBdTag('professional')">Professional</button>
+        <button class="chip" data-bd-tag="wedding" onclick="setBdTag('wedding')">Wedding</button>
+        <button class="chip" data-bd-tag="trending" onclick="setBdTag('trending')">🔥 Trending</button>
+        <button class="chip" data-bd-tag="mustache" onclick="setBdTag('mustache')">Mustache</button>
+        <button class="chip" data-bd-tag="favourites" onclick="setBdTag('favourites')">❤️ Favs</button>
+      </div>
+      <div id="bd-grid" class="grid" style="margin-top:10px;"></div>
+      <div style="text-align:center;margin:18px 0;"><button id="bd-more" class="btn btn-outline" onclick="S.bd.page++;renderBeards()">Load More Beards ↓</button></div>
+    </section>
+
+    <!-- ==================== COLOURS (51) ==================== -->
+    <section id="view-colours" class="page-view">
+      <div class="section-head"><h3>🎨 Hair Colour Catalogue</h3><span id="cl-total" class="offer-tag">51 Shades</span></div>
+      <div class="cat-tabs">
+        <button class="chip" onclick="navigate('haircuts')">Haircuts (102)</button>
+        <button class="chip" onclick="navigate('beards')">Beard Styles (52)</button>
+        <button class="chip active" onclick="navigate('colours')">Hair Colours (51)</button>
+        <button class="chip" onclick="navigate('services')">Services (50)</button>
+      </div>
+      <div class="search-row"><input id="cl-search" class="app-input" placeholder="Search colour (Burgundy, Ash Brown, Balayage...)" oninput="renderColours(true)"></div>
+      <div class="cat-tabs">
+        <button class="chip active" data-cl-group="all" onclick="setClGroup('all')">All</button>
+        <button class="chip" data-cl-group="natural" onclick="setClGroup('natural')">Natural</button>
+        <button class="chip" data-cl-group="fashion" onclick="setClGroup('fashion')">Fashion</button>
+        <button class="chip" data-cl-group="highlights" onclick="setClGroup('highlights')">Highlights & Balayage</button>
+        <button class="chip" data-cl-group="beard" onclick="setClGroup('beard')">Beard Colour</button>
+        <button class="chip" data-cl-group="trending" onclick="setClGroup('trending')">🔥 Trending</button>
+        <button class="chip" data-cl-group="favourites" onclick="setClGroup('favourites')">❤️ Favs</button>
+      </div>
+      <div id="cl-grid" class="grid" style="margin-top:10px;"></div>
+      <div style="text-align:center;margin:18px 0;"><button id="cl-more" class="btn btn-outline" onclick="S.cl.page++;renderColours()">Load More Shades ↓</button></div>
+    </section>
+
+    <!-- ==================== SERVICES (50) ==================== -->
+    <section id="view-services" class="page-view">
+      <div class="section-head"><h3>✨ Salon Services Catalogue</h3><span id="sr-total" class="offer-tag">50 Services</span></div>
+      <div class="cat-tabs">
+        <button class="chip" onclick="navigate('haircuts')">Haircuts (102)</button>
+        <button class="chip" onclick="navigate('beards')">Beard Styles (52)</button>
+        <button class="chip" onclick="navigate('colours')">Hair Colours (51)</button>
+        <button class="chip active" onclick="navigate('services')">Services (50)</button>
+      </div>
+      <div class="search-row"><input id="sr-search" class="app-input" placeholder="Search service (Facial, Spa, Keratin, Shave...)" oninput="renderServices()"></div>
+      <div class="cat-tabs">
+        <button class="chip active" data-sr-group="all" onclick="setSrGroup('all')">All</button>
+        <button class="chip" data-sr-group="Hair" onclick="setSrGroup('Hair')">Hair</button>
+        <button class="chip" data-sr-group="Beard" onclick="setSrGroup('Beard')">Beard</button>
+        <button class="chip" data-sr-group="Facial" onclick="setSrGroup('Facial')">Facial</button>
+        <button class="chip" data-sr-group="Grooming" onclick="setSrGroup('Grooming')">Grooming</button>
+      </div>
+      <div id="sr-grid" class="grid" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- ==================== COMBO BUILDER ==================== -->
+    <section id="view-combo" class="page-view">
+      <div class="section-head"><h3>🧩 Build Your Style Combo</h3></div>
+      <div class="info-card">
+        <div class="form-group"><label>1. Select Haircut</label><select id="combo-hc" class="app-select" onchange="calcCombo()"><option value="">None</option></select></div>
+        <div class="form-group"><label>2. Select Beard Style</label><select id="combo-bd" class="app-select" onchange="calcCombo()"><option value="">None</option></select></div>
+        <div class="form-group"><label>3. Optional Add-ons</label>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;">
+            <label style="display:flex;align-items:center;gap:6px;color:#fff;"><input type="checkbox" id="combo-wash" onchange="calcCombo()"> Hair Wash (₹99)</label>
+            <label style="display:flex;align-items:center;gap:6px;color:#fff;"><input type="checkbox" id="combo-facial" onchange="calcCombo()"> Charcoal Facial (₹499)</label>
+            <label style="display:flex;align-items:center;gap:6px;color:#fff;"><input type="checkbox" id="combo-spa" onchange="calcCombo()"> Hair Spa (₹499)</label>
+          </div>
+        </div>
+        <div class="form-group"><label>4. Preferred Barber</label><select id="combo-barber" class="app-select"></select></div>
+        <div class="form-group"><label>5. Coupon Code (Try: FIRST20, SAVE50, FLASH100)</label><input id="combo-coupon" class="app-input" placeholder="Enter coupon code" oninput="calcCombo()"></div>
+        <div class="summary-box">
+          <div class="sum-row"><span>Subtotal</span><span id="sum-sub">₹0</span></div>
+          <div class="sum-row"><span>Haircut + Beard Combo Discount</span><span id="sum-combo" style="color:var(--success);">-₹0</span></div>
+          <div class="sum-row"><span>Coupon Discount</span><span id="sum-coupon" style="color:var(--success);">-₹0</span></div>
+          <div class="sum-row"><span>Estimated Duration</span><span id="sum-dur">0 min</span></div>
+          <div class="sum-row total"><span>Final Price</span><span id="sum-final">₹0</span></div>
+        </div>
+        <button class="btn btn-gold" style="width:100%;margin-top:12px;" onclick="confirmComboToBooking()">Proceed to Booking →</button>
+      </div>
+    </section>
+
+    <!-- ==================== CONSULTATION ==================== -->
+    <section id="view-consult" class="page-view">
+      <div class="section-head"><h3>🪞 Digital Style Consultation</h3></div>
+      <div class="info-card">
+        <div class="form-group"><label>Face Shape</label><select id="con-face" class="app-select"><option>Round</option><option>Oval</option><option>Square</option><option>Long</option><option>Heart</option><option>Diamond</option></select></div>
+        <div class="form-group"><label>Hair Type</label><select id="con-type" class="app-select"><option>Straight</option><option>Wavy</option><option>Curly</option><option>Thick</option><option>Thin</option></select></div>
+        <div class="form-group"><label>Current Hair Length</label><select id="con-len" class="app-select"><option>Short</option><option>Medium</option><option>Long</option></select></div>
+        <button class="btn btn-gold" style="width:100%;" onclick="runConsultation()">Find My Best Style</button>
+      </div>
+      <div id="con-result"></div>
+    </section>
+
+    <!-- ==================== BOOKING ==================== -->
+    <section id="view-booking" class="page-view">
+      <div class="section-head"><h3>📅 Book Appointment</h3></div>
+      <div class="info-card" style="max-width:460px;">
+        <p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);">Bas apna <strong style="color:var(--gold-light);">Name</strong> aur <strong style="color:var(--gold-light);">Mobile Number</strong> dalein — hamari team aapko call karke slot confirm kar degi!</p>
+        <div class="form-group"><label>Your Name</label><input id="bk-name" class="app-input" placeholder="e.g. Rahul Sharma"></div>
+        <div class="form-group"><label>Phone Number</label><input id="bk-phone" type="tel" maxlength="10" class="app-input" placeholder="10-digit mobile number"></div>
+        <button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="submitBooking()">Confirm Appointment</button>
+        <a class="btn btn-outline" style="width:100%;margin-top:8px;" href="tel:+919999999999" onclick="toast('Calling salon: +91 99999 99999')">📞 Direct Call Karein</a>
+      </div>
+    </section>
+
+    <!-- ==================== OFFERS ==================== -->
+    <section id="view-offers" class="page-view">
+      <div class="section-head"><h3>🎁 Offers & Discount Centre</h3><button class="btn btn-gold btn-sm" onclick="navigate('spin')">🎡 Spin Wheel</button></div>
+      <div id="offers-grid" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== SPIN WHEEL ==================== -->
+    <section id="view-spin" class="page-view">
+      <div class="section-head"><h3>🎡 Spin & Win Reward</h3></div>
+      <div class="info-card wheel-wrap">
+        <div class="wheel-pointer">▼</div>
+        <canvas id="spin-canvas" class="wheel-canvas" width="280" height="280"></canvas>
+        <button class="btn btn-gold" onclick="spinNow()">SPIN NOW</button>
+        <p style="font-size:12px;color:var(--text-muted);text-align:center;">One spin per completed paid visit. (Production version mein reward server-side select hota hai.)</p>
+      </div>
+      <div id="spin-result" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- ==================== ADMIN ==================== -->
+    <section id="view-admin" class="page-view">
+      <div id="adm-gate" class="info-card">
+        <h3>⚙ Admin Dashboard</h3>
+        <p style="margin-bottom:10px;">Local preview demo PIN: <strong style="color:var(--gold-light);">1234</strong> *(Production GAS mein salted hashed admin auth use hoga.)*</p>
+        <div class="search-row"><input id="adm-pin" type="password" class="app-input" placeholder="Enter Demo PIN (1234)"><button class="btn btn-gold" onclick="adminLogin()">Unlock</button></div>
+      </div>
+      <div id="adm-panel" style="display:none;">
+        <div class="section-head"><h3>📊 Admin Overview</h3><span class="offer-tag">Owner View</span></div>
+        <div class="stats-strip">
+          <div class="stat-pill"><div><div class="num">₹12.4k</div><div class="label">Today Revenue</div></div><span>💰</span></div>
+          <div class="stat-pill"><div><div class="num">18</div><div class="label">Appointments</div></div><span>📅</span></div>
+          <div class="stat-pill"><div><div class="num">246</div><div class="label">Customers</div></div><span>👥</span></div>
+          <div class="stat-pill"><div><div class="num">20</div><div class="label">Active Offers</div></div><span>🔥</span></div>
+        </div>
+        <div class="section info-card"><h4>Weekly Revenue Chart (CSS)</h4><div id="adm-chart" class="bar-chart"></div></div>
+        <div class="section info-card">
+          <h4>📤 Upload Unique Photo to Any Style (No Repeat)</h4>
+          <p style="margin-bottom:10px;">Apne computer se koi bhi real haircut / beard / colour / service photo upload karein (browser localStorage mein save hogi aur turant catalogue mein dikhegi).</p>
+          <div class="grid-2">
+            <div class="form-group"><label>Section</label><select id="up-type" class="app-select" onchange="fillUploadItems()"><option value="hc">Haircuts (102)</option><option value="bd">Beards (52)</option><option value="cl">Hair Colours (51)</option><option value="sr">Services (50)</option></select></div>
+            <div class="form-group"><label>Select Style</label><select id="up-item" class="app-select"></select></div>
+          </div>
+          <div class="form-group"><label>Choose Photo (JPG/PNG/WEBP)</label><input id="up-file" type="file" accept="image/jpeg,image/png,image/webp" class="app-input"></div>
+          <button class="btn btn-gold btn-sm" onclick="uploadCustomPhoto()">Save Photo to Style</button>
+        </div>
+        <div class="section info-card"><h4>📅 Appointments & Billing</h4><div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Customer</th><th>Slot</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adm-appts"></tbody></table></div></div>
+        <div class="section info-card"><h4>💬 Customer Retention (WhatsApp Click-to-Chat)</h4><div class="table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Inactive</th><th>Last Service</th><th>Consent</th><th>Action</th></tr></thead><tbody id="adm-retention"></tbody></table></div></div>
+        <div class="section info-card"><h4>📱 QR Deep Links</h4><div class="cat-tabs"><button class="chip" onclick="copyQRLink('home')">?page=home</button><button class="chip" onclick="copyQRLink('haircuts')">?page=haircuts</button><button class="chip" onclick="copyQRLink('beards')">?page=beards</button><button class="chip" onclick="copyQRLink('colours')">?page=colours</button><button class="chip" onclick="copyQRLink('offers')">?page=offers</button><button class="chip" onclick="copyQRLink('booking')">?page=booking</button></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav no-print">
+    <button data-nav="home" class="active" onclick="navigate('home')"><span class="nav-ico">🏠</span><span>Home</span></button>
+    <button data-nav="catalogue" onclick="navigate('haircuts')"><span class="nav-ico">✂️</span><span>Catalogue</span></button>
+    <button data-nav="booking" onclick="navigate('booking')"><span class="nav-ico">📅</span><span>Book</span></button>
+    <button data-nav="offers" onclick="navigate('offers')"><span class="nav-ico">🎁</span><span>Offers</span></button>
+  </nav>
+
+  <!-- Settings & Theme Modal -->
+  <div id="settings-modal" class="modal-backdrop no-print" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box">
+      <div class="modal-head"><h4>⚙ Settings & UI Themes</h4><button class="icon-btn" onclick="document.getElementById('settings-modal').classList.remove('open')">✕</button></div>
+      <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-muted);">Apna pasandida UI theme chunein — poora app turant switch ho jayega aur saved rahega.</p>
+      <div class="theme-grid">
+        <button class="theme-card" data-theme-btn="gold" onclick="setTheme('gold')">
+          <div class="theme-swatch gold"></div>
+          <div><strong>Black & Gold Luxury</strong><span>Classic dark charcoal & royal metallic gold</span></div>
+        </button>
+        <button class="theme-card" data-theme-btn="glass" onclick="setTheme('glass')">
+          <div class="theme-swatch glass"></div>
+          <div><strong>Glassmorphism Aurora</strong><span>Frosted blur glass cards & electric cyan glow</span></div>
+        </button>
+        <button class="theme-card" data-theme-btn="rose" onclick="setTheme('rose')">
+          <div class="theme-swatch rose"></div>
+          <div><strong>Obsidian Rose Gold</strong><span>Velvet plum dark mode & boutique rose gold</span></div>
+        </button>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:var(--text-muted);">Salon Owner / Staff</span>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('settings-modal').classList.remove('open');navigate('admin')">Open Admin Dashboard →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Wrap -->
+  <div id="toast-wrap" class="toast-wrap no-print"></div>
+
+  <!-- Detail Modal -->
+  <div id="det-modal" class="modal-backdrop no-print" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box">
+      <div class="modal-head"><h4 id="det-title">Style Detail</h4><button class="icon-btn" onclick="document.getElementById('det-modal').classList.remove('open')">✕</button></div>
+      <div class="preview-stage"><div id="det-icon" style="font-size:52px;">✂️</div><div id="det-view-lbl" style="font-size:11px;color:var(--text-muted);margin-top:8px;">Front View</div></div>
+      <div id="det-views" class="cat-tabs" style="margin:10px 0;"></div>
+      <p id="det-desc" style="font-size:13px;color:var(--text-muted);margin:0;"></p>
+      <div id="det-meta" class="meta-pills"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn btn-whatsapp btn-sm" onclick="shareFromDetail()">WhatsApp Share</button>
+        <button class="btn btn-gold btn-sm" style="margin-left:auto;" onclick="bookFromDetail()">Book This Style</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="cmp-modal" class="modal-backdrop no-print" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box"><div class="modal-head"><h4>⚖️ Compare Haircuts</h4><button class="icon-btn" onclick="document.getElementById('cmp-modal').classList.remove('open')">✕</button></div><div id="cmp-body" class="compare-grid"></div></div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="rc-modal" class="modal-backdrop" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box"><div class="modal-head no-print"><h4>🧾 Printable Receipt</h4><button class="icon-btn" onclick="document.getElementById('rc-modal').classList.remove('open')">✕</button></div><div id="rc-body" class="receipt-box"></div><div class="no-print" style="display:flex;gap:8px;margin-top:12px;"><button class="btn btn-gold btn-sm" onclick="window.print()">Print Receipt</button><button class="btn btn-whatsapp btn-sm" onclick="openWA('Royal Crown Salon Receipt ready!')">Share WhatsApp</button></div></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
