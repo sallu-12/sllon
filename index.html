@@ -157,12 +157,7 @@
         <button class="btn btn-outline btn-sm" onclick="resetHcFilters()">Reset</button>
       </div>
       <div id="hc-cmp-bar" class="compare-bar" style="display:none;"><span id="hc-cmp-text">0/2</span><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="clearCmp()">Clear</button><button class="btn btn-gold btn-sm" onclick="openCmpModal()">Compare</button></div></div>
-      <div class="img-notice">✅ Ab catalogue mein <strong>60 unique, verified real photos</strong> live hain (<strong>47 free Unsplash photos</strong> + <strong>13 local studio portraits</strong>)! Haircuts mein default <strong>28 unique looks</strong> bina repeat ke dikh rahe hain. Extra photos ke liye <strong>Admin → Upload Unique Photo</strong> use karein.</div>
-      <div class="cat-tabs" style="margin-bottom:8px;">
-        <button id="hc-unique-btn" class="chip active" onclick="toggleUniqueOnly('hc')">✨ Unique Studio Looks Only (No Repeat)</button>
-        <button class="chip" onclick="navigate('admin')">📤 Upload Custom Photos (Admin)</button>
-      </div>
-      <div id="hc-grid" class="grid"></div>
+      <div id="hc-grid" class="grid" style="margin-top:10px;"></div>
       <div style="text-align:center;margin:18px 0;"><button id="hc-more" class="btn btn-outline" onclick="renderHaircuts(false);document.getElementById('hc-more').scrollIntoView({block:'center'})">Load More Styles ↓</button></div>
     </section>
 
