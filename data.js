@@ -244,26 +244,26 @@
   });
 
   var OFFERS = [
-    { id: 'OFR-1', cat: 'First Visit Offer', title: 'Welcome 20% OFF', desc: 'Pehli salon visit par flat 20% discount.', old: 500, now: 400, code: 'FIRST20', pct: '20% OFF' },
-    { id: 'OFR-2', cat: 'Haircut + Beard Combo', title: 'Signature Combo', desc: 'Mid Fade + Fade Beard + Styling flat ₹47 off.', old: 446, now: 399, code: 'COMBO47', pct: '₹47 OFF' },
-    { id: 'OFR-3', cat: 'Birthday Offer', title: 'Birthday Special 25% OFF', desc: 'Birthday week mein full grooming par special gift.', old: 800, now: 600, code: 'BDAY25', pct: '25% OFF' },
-    { id: 'OFR-4', cat: 'Student Discount', title: 'College Style Deal', desc: 'Valid student ID par extra ₹50 off.', old: 349, now: 299, code: 'STUDENT50', pct: '₹50 OFF' },
-    { id: 'OFR-5', cat: 'Weekend Offer', title: 'Gold Facial + Hair Spa', desc: 'Weekend relaxation & glow combo.', old: 1299, now: 899, code: 'WEEKEND', pct: '31% OFF' },
-    { id: 'OFR-6', cat: 'Happy Hours Offer', title: 'Afternoon Glow (1–4 PM)', desc: 'Off-peak slot book karne par 15% savings.', old: 600, now: 510, code: 'HAPPY15', pct: '15% OFF' },
-    { id: 'OFR-7', cat: 'Referral Offer', title: 'Refer & Earn ₹100', desc: 'Friend ki pehli paid visit par dono ko reward.', old: 100, now: 0, code: 'REFER100', pct: '₹100' },
-    { id: 'OFR-8', cat: 'Festival Offer', title: 'Festive Makeover Pack', desc: 'Haircut + Beard + Cleanup + Colour Touchup.', old: 1499, now: 1099, code: 'FESTIVE', pct: '27% OFF' },
-    { id: 'OFR-9', cat: 'Wedding Package', title: 'Royal Groom Package', desc: 'Complete wedding transformation session.', old: 3999, now: 2999, code: 'GROOM25', pct: '25% OFF' },
-    { id: 'OFR-10', cat: 'Morning Special', title: 'Early Bird Cut (9–11 AM)', desc: 'Subah ke slot par flat ₹50 off.', old: 299, now: 249, code: 'SAVE50', pct: '₹50 OFF' },
-    { id: 'OFR-11', cat: 'Comeback Offer', title: 'Miss You Deal (30+ Days)', desc: 'Wapas aane par beard trim free!', old: 448, now: 299, code: 'COMEBACK', pct: 'FREE BEARD' },
-    { id: 'OFR-12', cat: 'Loyalty Reward', title: '5th Visit Free Haircut', desc: '5 completed paid visits par reward unlock.', old: 299, now: 0, code: 'LOYALTY5', pct: 'FREE' },
-    { id: 'OFR-13', cat: 'Facial + Haircut Combo', title: 'Glow & Trim Pack', desc: 'Premium Haircut + Charcoal Facial.', old: 1048, now: 799, code: 'GLOWTRIM', pct: '₹249 OFF' },
-    { id: 'OFR-14', cat: 'Monthly Membership', title: 'Gold Monthly Pass', desc: '2 Haircuts + 2 Beard Trims + 1 Cleanup.', old: 1199, now: 899, code: 'GOLDMONTH', pct: '25% OFF' },
-    { id: 'OFR-15', cat: 'Friends Combo', title: 'Bring a Bro Pack', desc: '2 Haircuts + 2 Beard Styles ek sath.', old: 899, now: 699, code: 'BRO200', pct: '₹200 OFF' },
-    { id: 'OFR-16', cat: 'VIP Customer Offer', title: 'Platinum Member Perk', desc: 'Priority slot + 15% off on all services.', old: 1000, now: 850, code: 'VIP15', pct: '15% OFF' },
-    { id: 'OFR-17', cat: 'Flash Sale', title: 'Tonight Flash Offer', desc: 'Limited 10 slots ke liye flat ₹100 off.', old: 499, now: 399, code: 'FLASH100', pct: '₹100 OFF' },
-    { id: 'OFR-18', cat: 'Prepaid Package', title: '5-Cut Value Wallet', desc: 'Advance 5 haircut credits discounted rate par.', old: 1495, now: 1199, code: 'PACK5', pct: '₹296 OFF' },
-    { id: 'OFR-19', cat: 'Family Package', title: 'Father & Son Combo', desc: 'Men Haircut + Kids Haircut special.', old: 448, now: 349, code: 'FAMILY', pct: '₹99 OFF' },
-    { id: 'OFR-20', cat: 'Gift Voucher', title: 'Royal Gift Card ₹999', desc: 'Apne friends & family ko luxury grooming gift karein.', old: 1200, now: 999, code: 'GIFT999', pct: 'BONUS ₹201' }
+    { id: 'OFR-1', cat: 'First Visit Offer', title: 'Welcome Cut Deal', desc: 'Pehli salon visit par flat ₹30 off on haircut.', old: 149, now: 119, code: 'FIRST30', pct: '₹30 OFF' },
+    { id: 'OFR-2', cat: 'Haircut + Beard Combo', title: 'Daily Budget Combo', desc: 'Haircut + Beard Trim + Styling pocket-friendly combo.', old: 248, now: 179, code: 'COMBO69', pct: '₹69 OFF' },
+    { id: 'OFR-3', cat: 'Birthday Offer', title: 'Birthday Special 25% OFF', desc: 'Birthday week mein full grooming par 25% savings.', old: 299, now: 224, code: 'BDAY25', pct: '25% OFF' },
+    { id: 'OFR-4', cat: 'Student Discount', title: 'College Cut Deal', desc: 'Valid student ID par classic/fade cut sirf ₹99!', old: 149, now: 99, code: 'STUDENT50', pct: '₹50 OFF' },
+    { id: 'OFR-5', cat: 'Weekend Offer', title: 'Haircut + Head Massage', desc: 'Weekend tension-free haircut + relaxing oil massage.', old: 348, now: 249, code: 'WEEKEND', pct: '₹99 OFF' },
+    { id: 'OFR-6', cat: 'Happy Hours Offer', title: 'Afternoon Deal (1–4 PM)', desc: 'Dopahar ke slot par flat 20% off.', old: 199, now: 159, code: 'HAPPY20', pct: '20% OFF' },
+    { id: 'OFR-7', cat: 'Referral Offer', title: 'Refer & Earn ₹50', desc: 'Friend ki pehli visit par dono ko ₹50 off.', old: 50, now: 0, code: 'REFER50', pct: '₹50 FREE' },
+    { id: 'OFR-8', cat: 'Festival Offer', title: 'Festive Glow Pack', desc: 'Haircut + Beard + Face Cleanup ready look.', old: 548, now: 399, code: 'FESTIVE', pct: '₹149 OFF' },
+    { id: 'OFR-9', cat: 'Wedding Package', title: 'Budget Groom Package', desc: 'Haircut + Royal Beard + Gold Facial + Styling.', old: 1399, now: 999, code: 'GROOM', pct: '₹400 OFF' },
+    { id: 'OFR-10', cat: 'Morning Special', title: 'Early Bird Cut (9–11 AM)', desc: 'Subah ke slot par haircut sirf ₹99 mein!', old: 149, now: 99, code: 'MORNING99', pct: 'ONLY ₹99' },
+    { id: 'OFR-11', cat: 'Comeback Offer', title: 'Miss You Deal (30+ Days)', desc: 'Wapas aane par beard trim bilkul FREE!', old: 228, now: 149, code: 'COMEBACK', pct: 'FREE BEARD' },
+    { id: 'OFR-12', cat: 'Loyalty Reward', title: '5th Visit Free Haircut', desc: '5 paid visits par agla haircut FREE.', old: 149, now: 0, code: 'LOYALTY5', pct: 'FREE' },
+    { id: 'OFR-13', cat: 'Facial + Haircut Combo', title: 'Glow & Trim Pack', desc: 'Haircut + Face Cleanup + Detan pack.', old: 498, now: 349, code: 'GLOWTRIM', pct: '₹149 OFF' },
+    { id: 'OFR-14', cat: 'Monthly Membership', title: 'Silver Monthly Pass', desc: '2 Haircuts + 2 Beard Trims pure mahine ke liye.', old: 496, now: 349, code: 'MONTH349', pct: '₹147 OFF' },
+    { id: 'OFR-15', cat: 'Friends Combo', title: 'Dost Combo (2 Log)', desc: '2 Haircuts + 2 Beard Trims ek saath.', old: 496, now: 359, code: 'DOST2', pct: '₹137 OFF' },
+    { id: 'OFR-16', cat: 'VIP Customer Offer', title: 'Regular Member Perk', desc: 'Har service par flat 15% discount + priority seat.', old: 300, now: 255, code: 'VIP15', pct: '15% OFF' },
+    { id: 'OFR-17', cat: 'Flash Sale', title: 'Evening Flash Cut', desc: 'Limited 10 slots ke liye haircut + wash sirf ₹149!', old: 248, now: 149, code: 'FLASH99', pct: '₹99 OFF' },
+    { id: 'OFR-18', cat: 'Prepaid Package', title: '4-Cut Saver Card', desc: 'Advance 4 haircut credits saste rate par.', old: 596, now: 449, code: 'PACK4', pct: '₹147 OFF' },
+    { id: 'OFR-19', cat: 'Family Package', title: 'Father & Son Combo', desc: 'Men Haircut + Kids Haircut ek saath.', old: 278, now: 199, code: 'FAMILY', pct: '₹79 OFF' },
+    { id: 'OFR-20', cat: 'Gift Voucher', title: 'Grooming Gift Card ₹299', desc: 'Friends & family ko affordable salon gift card.', old: 399, now: 299, code: 'GIFT299', pct: 'SAVE ₹100' }
   ];
 
   var STAFF = [
@@ -275,13 +275,17 @@
   ];
 
   var COUPONS = {
-    FIRST20: { type: 'pct', val: 20, max: 250 },
-    COMBO47: { type: 'flat', val: 47 },
-    SAVE50: { type: 'flat', val: 50 },
+    FIRST30: { type: 'flat', val: 30 },
+    COMBO69: { type: 'flat', val: 69 },
+    BDAY25: { type: 'pct', val: 25, max: 150 },
     STUDENT50: { type: 'flat', val: 50 },
-    BDAY25: { type: 'pct', val: 25, max: 300 },
-    FLASH100: { type: 'flat', val: 100 },
-    HAPPY15: { type: 'pct', val: 15, max: 200 }
+    WEEKEND: { type: 'flat', val: 99 },
+    HAPPY20: { type: 'pct', val: 20, max: 120 },
+    REFER50: { type: 'flat', val: 50 },
+    MORNING99: { type: 'flat', val: 50 },
+    VIP15: { type: 'pct', val: 15, max: 150 },
+    FLASH99: { type: 'flat', val: 99 },
+    FAMILY: { type: 'flat', val: 79 }
   };
 
   var DEMO_CUSTOMERS = [
