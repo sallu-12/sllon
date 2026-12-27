@@ -35,7 +35,7 @@
       <div class="hero">
         <div class="hero-badge">✦ Premium Men's Grooming Studio</div>
         <h2>Apna <span class="gold-text">Signature Look</span> Book Karein</h2>
-        <p>66 Unique Studio Looks — 30 Haircuts, 23 Beard Styles, 10 Hair Colours & Grooming Services (Zero Duplicate Styles).</p>
+        <p>73 Unique Studio Looks — 30 Haircuts, 26 Beard Styles, 14 Hair Colours & Grooming Services (Zero Duplicate Styles).</p>
         <div class="hero-actions">
           <button class="btn btn-gold" onclick="navigate('booking')">📅 Book Appointment</button>
           <a class="btn btn-outline" href="tel:+919999999999" onclick="toast('Calling salon: +91 99999 99999')">📞 Call Now</a>
@@ -51,8 +51,8 @@
 
       <div class="stats-strip">
         <div class="stat-pill" onclick="navigate('haircuts')"><div><div class="num" id="stat-haircuts">30</div><div class="label">Haircuts</div></div><span>✂️</span></div>
-        <div class="stat-pill" onclick="navigate('beards')"><div><div class="num" id="stat-beards">23</div><div class="label">Beard Styles</div></div><span>🧔</span></div>
-        <div class="stat-pill" onclick="navigate('colours')"><div><div class="num" id="stat-colours">10</div><div class="label">Hair Colours</div></div><span>🎨</span></div>
+        <div class="stat-pill" onclick="navigate('beards')"><div><div class="num" id="stat-beards">26</div><div class="label">Beard Styles</div></div><span>🧔</span></div>
+        <div class="stat-pill" onclick="navigate('colours')"><div><div class="num" id="stat-colours">14</div><div class="label">Hair Colours</div></div><span>🎨</span></div>
         <div class="stat-pill" onclick="navigate('services')"><div><div class="num" id="stat-services">3</div><div class="label">Services</div></div><span>✨</span></div>
       </div>
 
@@ -62,7 +62,7 @@
       </div>
 
       <div class="section"><div class="section-head"><h3>✂️ Trending Haircuts</h3><button class="see-all" onclick="navigate('haircuts')">30 Styles →</button></div><div id="home-trending-hc" class="grid"></div></div>
-      <div class="section"><div class="section-head"><h3>🧔 Popular Beard Styles</h3><button class="see-all" onclick="navigate('beards')">23 Styles →</button></div><div id="home-popular-bd" class="grid"></div></div>
+      <div class="section"><div class="section-head"><h3>🧔 Popular Beard Styles</h3><button class="see-all" onclick="navigate('beards')">26 Styles →</button></div><div id="home-popular-bd" class="grid"></div></div>
       <div class="section"><div class="section-head"><h3>✨ Recommended Services</h3><button class="see-all" onclick="navigate('services')">All Services →</button></div><div id="home-services" class="grid"></div></div>
 
       <!-- Interactive Before & After Slider -->
@@ -121,8 +121,8 @@
       <div class="section-head"><h3>✂️ Haircut Catalogue</h3><span id="hc-total" class="offer-tag">30 Styles</span></div>
       <div class="cat-tabs">
         <button class="chip active" onclick="navigate('haircuts')">Haircuts (30)</button>
-        <button class="chip" onclick="navigate('beards')">Beard Styles (23)</button>
-        <button class="chip" onclick="navigate('colours')">Hair Colours (10)</button>
+        <button class="chip" onclick="navigate('beards')">Beard Styles (26)</button>
+        <button class="chip" onclick="navigate('colours')">Hair Colours (14)</button>
         <button class="chip" onclick="navigate('services')">Services (3)</button>
         <button class="chip" onclick="navigate('combo')">Combo Builder</button>
       </div>
@@ -152,11 +152,11 @@
 
     <!-- ==================== BEARDS (52) ==================== -->
     <section id="view-beards" class="page-view">
-      <div class="section-head"><h3>🧔 Beard Style Catalogue</h3><span id="bd-total" class="offer-tag">23 Styles</span></div>
+      <div class="section-head"><h3>🧔 Beard Style Catalogue</h3><span id="bd-total" class="offer-tag">26 Styles</span></div>
       <div class="cat-tabs">
         <button class="chip" onclick="navigate('haircuts')">Haircuts (30)</button>
-        <button class="chip active" onclick="navigate('beards')">Beard Styles (23)</button>
-        <button class="chip" onclick="navigate('colours')">Hair Colours (10)</button>
+        <button class="chip active" onclick="navigate('beards')">Beard Styles (26)</button>
+        <button class="chip" onclick="navigate('colours')">Hair Colours (14)</button>
         <button class="chip" onclick="navigate('services')">Services (3)</button>
         <button class="chip" onclick="navigate('combo')">Combo Builder</button>
       </div>
@@ -180,11 +180,11 @@
 
     <!-- ==================== COLOURS (51) ==================== -->
     <section id="view-colours" class="page-view">
-      <div class="section-head"><h3>🎨 Hair Colour Catalogue</h3><span id="cl-total" class="offer-tag">10 Shades</span></div>
+      <div class="section-head"><h3>🎨 Hair Colour Catalogue</h3><span id="cl-total" class="offer-tag">14 Shades</span></div>
       <div class="cat-tabs">
         <button class="chip" onclick="navigate('haircuts')">Haircuts (30)</button>
-        <button class="chip" onclick="navigate('beards')">Beard Styles (23)</button>
-        <button class="chip active" onclick="navigate('colours')">Hair Colours (10)</button>
+        <button class="chip" onclick="navigate('beards')">Beard Styles (26)</button>
+        <button class="chip active" onclick="navigate('colours')">Hair Colours (14)</button>
         <button class="chip" onclick="navigate('services')">Services (3)</button>
       </div>
       <div class="search-row"><input id="cl-search" class="app-input" placeholder="Search colour (Burgundy, Ash Brown, Balayage...)" oninput="renderColours(true)"></div>
@@ -206,8 +206,8 @@
       <div class="section-head"><h3>✨ Salon Services Catalogue</h3><span id="sr-total" class="offer-tag">3 Services</span></div>
       <div class="cat-tabs">
         <button class="chip" onclick="navigate('haircuts')">Haircuts (30)</button>
-        <button class="chip" onclick="navigate('beards')">Beard Styles (23)</button>
-        <button class="chip" onclick="navigate('colours')">Hair Colours (10)</button>
+        <button class="chip" onclick="navigate('beards')">Beard Styles (26)</button>
+        <button class="chip" onclick="navigate('colours')">Hair Colours (14)</button>
         <button class="chip active" onclick="navigate('services')">Services (3)</button>
       </div>
       <div class="search-row"><input id="sr-search" class="app-input" placeholder="Search service (Facial, Spa, Keratin, Shave...)" oninput="renderServices()"></div>
@@ -384,7 +384,7 @@
     <div class="modal-box"><div class="modal-head no-print"><h4>🧾 Printable Receipt</h4><button class="icon-btn" onclick="document.getElementById('rc-modal').classList.remove('open')">✕</button></div><div id="rc-body" class="receipt-box"></div><div class="no-print" style="display:flex;gap:8px;margin-top:12px;"><button class="btn btn-gold btn-sm" onclick="window.print()">Print Receipt</button><button class="btn btn-whatsapp btn-sm" onclick="openWA('Royal Crown Salon Receipt ready!')">Share WhatsApp</button></div></div>
   </div>
 
-  <script src="data.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="data.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
