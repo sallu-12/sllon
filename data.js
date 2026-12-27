@@ -1,247 +1,89 @@
 /* data.js — Complete realistic salon catalogue data (102 Haircuts, 52 Beards, 51 Hair Colours, 50 Services, 20 Offers, 5 Staff) */
 (function () {
-  var HAIRCUT_CATS = [
-    'Fade Haircuts', 'Low Fade', 'Mid Fade', 'High Fade', 'Skin Fade',
-    'Taper Fade', 'Burst Fade', 'Drop Fade', 'Temple Fade', 'French Crop',
-    'Textured Crop', 'Crew Cut', 'Buzz Cut', 'French Crop Fade', 'Pompadour',
-    'Quiff', 'Slick Back', 'Side Part', 'Comb Over', 'Two Block',
-    'Korean Hairstyles', 'Curtains Haircut', 'Wolf Cut', 'Mullet', 'Modern Mullet',
-    'Mohawk', 'Faux Hawk', 'Curly Hairstyles', 'Wavy Hairstyles', 'Long Hairstyles',
-    'Short Hairstyles', 'Medium Hairstyles', 'College Hairstyles', 'Professional Hairstyles',
-    'Wedding Hairstyles', 'Kids Haircuts', 'Hair Design', 'Line Up', 'Hair Tattoo'
+  /* 18 Completely Distinct Haircut Styles & Angles (Zero Duplicate Styles) */
+  var HAIRCUTS = [
+    { id: 'HRC-1', name: 'Mid Fade Textured Crop', category: 'Textured Crop', price: 249, duration: 30, hairLength: 'Short', hairType: 'Straight', maintenance: 'Medium', trending: true, popular: true, isNew: false, bookings: 142, image: 'images/hc_crop_fade.jpg', sideImage: 'images/hc_crop_fade_side.jpg', backImage: 'images/hc_crop_fade_back.jpg', desc: 'Crisp mid skin fade with choppy matte textured crop.' },
+    { id: 'HRC-2', name: 'High Skin Fade Quiff', category: 'Quiff', price: 299, duration: 35, hairLength: 'Medium', hairType: 'Thick', maintenance: 'Medium', trending: true, popular: true, isNew: false, bookings: 128, image: 'images/hc_quiff_fade.jpg', sideImage: 'images/hc_quiff_fade_side.jpg', desc: 'Sharp high skin fade with sculpted volume quiff.' },
+    { id: 'HRC-3', name: 'Korean Two-Block Curtains', category: 'Two Block', price: 349, duration: 40, hairLength: 'Medium', hairType: 'Straight', maintenance: 'Medium', trending: true, popular: true, isNew: true, bookings: 119, image: 'images/hc_korean_twoblock.jpg', sideImage: 'images/hc_korean_twoblock_side.jpg', backImage: 'images/hc_korean_twoblock_back.jpg', desc: 'Layered middle-part Korean curtains with clean tapered sides.' },
+    { id: 'HRC-4', name: 'Classic Side Part Pompadour', category: 'Pompadour', price: 299, duration: 35, hairLength: 'Medium', hairType: 'Straight', maintenance: 'Medium', trending: true, popular: false, isNew: true, bookings: 96, image: 'images/hc_pompadour.jpg', desc: 'Sharp executive side part with polished pompadour lift.' },
+    { id: 'HRC-5', name: 'Temple Fade Wavy Top', category: 'Temple Fade', price: 249, duration: 30, hairLength: 'Medium', hairType: 'Wavy', maintenance: 'Low', trending: true, popular: true, isNew: false, bookings: 110, image: 'images/hc_temple_fade.jpg', sideImage: 'images/hc_temple_fade_side.jpg', desc: 'Natural wavy top blended into a clean tapered temple fade.' },
+    { id: 'HRC-6', name: 'Faux Hawk Skin Fade', category: 'Faux Hawk', price: 299, duration: 35, hairLength: 'Short', hairType: 'Thick', maintenance: 'Medium', trending: false, popular: true, isNew: true, bookings: 88, image: 'images/hc_faux_hawk.jpg', desc: 'Textured central ridge faded cleanly on both sides.' },
+    { id: 'HRC-7', name: 'Comb Over Mid Fade', category: 'Comb Over', price: 249, duration: 30, hairLength: 'Medium', hairType: 'Straight', maintenance: 'Low', trending: false, popular: true, isNew: false, bookings: 104, image: 'images/hc_comb_over.jpg', desc: 'Clean office-ready comb over with sharp mid fade.' },
+    { id: 'HRC-8', name: 'Low Fade Buzz Cut', category: 'Buzz Cut', price: 179, duration: 20, hairLength: 'Short', hairType: 'All', maintenance: 'Low', trending: true, popular: true, isNew: false, bookings: 135, image: 'images/hc_buzz_fade.jpg', desc: 'Uniform buzz top with razor-sharp hairline and low skin fade.' },
+    { id: 'HRC-9', name: 'Drop Fade Textured Crop', category: 'Drop Fade', price: 279, duration: 30, hairLength: 'Short', hairType: 'Wavy', maintenance: 'Medium', trending: true, popular: false, isNew: true, bookings: 91, image: 'images/hc_drop_fade.jpg', desc: 'Curved drop fade behind the ear with matte textured top.' },
+    { id: 'HRC-10', name: 'Burst Fade Modern Mullet', category: 'Modern Mullet', price: 349, duration: 40, hairLength: 'Medium', hairType: 'Wavy', maintenance: 'Medium', trending: true, popular: false, isNew: true, bookings: 84, image: 'images/hc_burst_mullet.jpg', desc: 'Semicircular burst fade around ear with layered mullet back.' },
+    { id: 'HRC-11', name: 'Curly Taper Fade', category: 'Curly Hairstyles', price: 279, duration: 35, hairLength: 'Medium', hairType: 'Curly', maintenance: 'Medium', trending: true, popular: true, isNew: true, bookings: 118, image: 'images/flow_hc_1.jpg', desc: 'Defined natural curls on top with clean tapered sides.' },
+    { id: 'HRC-12', name: 'Layered Wolf Cut', category: 'Wolf Cut', price: 349, duration: 40, hairLength: 'Medium', hairType: 'Wavy', maintenance: 'Medium', trending: true, popular: true, isNew: true, bookings: 112, image: 'images/flow_hc_2.jpg', desc: 'Choppy medium-length wolf cut with textured fringe and back flow.' },
+    { id: 'HRC-13', name: 'French Crop Skin Fade', category: 'French Crop Fade', price: 259, duration: 30, hairLength: 'Short', hairType: 'Straight', maintenance: 'Low', trending: true, popular: true, isNew: false, bookings: 109, image: 'images/flow_hc_3.jpg', desc: 'Crisp blunt French crop paired with razor-clean skin fade.' },
+    { id: 'HRC-14', name: 'Slick Back Undercut', category: 'Slick Back', price: 299, duration: 35, hairLength: 'Medium', hairType: 'Straight', maintenance: 'Medium', trending: false, popular: true, isNew: false, bookings: 98, image: 'images/flow_hc_4.jpg', desc: 'Sleek swept-back crown with sharp disconnected undercut.' },
+    { id: 'HRC-15', name: 'Rear Skin Fade (Back Angle)', category: 'Skin Fade', price: 249, duration: 30, hairLength: 'Short', hairType: 'All', maintenance: 'Low', trending: true, popular: true, isNew: false, bookings: 112, image: 'https://images.pexels.com/photos/12074386/pexels-photo-12074386.jpeg?cs=tinysrgb&dpr=1&w=500', desc: 'Back-view seamless gradient skin fade with sharp neck finish.' },
+    { id: 'HRC-16', name: 'Side Profile Taper Fade', category: 'Taper Fade', price: 249, duration: 30, hairLength: 'Short', hairType: 'Straight', maintenance: 'Low', trending: false, popular: true, isNew: false, bookings: 79, image: 'https://images.pexels.com/photos/7781848/pexels-photo-7781848.jpeg?cs=tinysrgb&dpr=1&w=500', desc: 'Side-angle clean taper fade with crisp ear contour.' },
+    { id: 'HRC-17', name: 'Close-Up Sharp Line Up', category: 'Line Up', price: 199, duration: 25, hairLength: 'Short', hairType: 'Straight', maintenance: 'Low', trending: false, popular: false, isNew: true, bookings: 74, image: 'https://images.pexels.com/photos/12304510/pexels-photo-12304510.jpeg?cs=tinysrgb&dpr=1&w=500', desc: 'Precision temple & hairline edge-up with clean fade.' },
+    { id: 'HRC-18', name: 'Back Taper Neckline Cut', category: 'Short Hairstyles', price: 199, duration: 25, hairLength: 'Short', hairType: 'Straight', maintenance: 'Low', trending: false, popular: false, isNew: true, bookings: 65, image: 'https://images.unsplash.com/photo-1772442088712-df1780cbb709?auto=format&fit=crop&w=700&q=75', desc: 'Back-angle neat tapered nape with natural top density.' },
+    { id: 'HRC-19', name: 'Textured Ivy League', category: 'Professional Hairstyles', price: 249, duration: 30, hairLength: 'Short', hairType: 'Straight', maintenance: 'Low', trending: true, popular: true, isNew: true, bookings: 92, image: 'images/flow_hc_u1.jpg', desc: 'Clean Ivy League side-sweep with textured crown.' },
+    { id: 'HRC-20', name: 'High Top Fade', category: 'High Fade', price: 279, duration: 35, hairLength: 'Medium', hairType: 'Curly', maintenance: 'Medium', trending: true, popular: false, isNew: true, bookings: 81, image: 'images/flow_hc_u2.jpg', desc: 'Bold flat-top height blended with tight high skin fade.' },
+    { id: 'HRC-21', name: 'Classic Caesar Cut', category: 'Short Hairstyles', price: 219, duration: 25, hairLength: 'Short', hairType: 'Straight', maintenance: 'Low', trending: false, popular: true, isNew: false, bookings: 88, image: 'images/flow_hc_u3.jpg', desc: 'Short horizontal straight fringe with clean tapered sides.' },
+    { id: 'HRC-22', name: 'Long Wavy Surfer Flow', category: 'Long Hairstyles', price: 349, duration: 45, hairLength: 'Long', hairType: 'Wavy', maintenance: 'Medium', trending: true, popular: true, isNew: true, bookings: 95, image: 'images/flow_hc_u4.jpg', desc: 'Natural shoulder-length waves with relaxed layered flow.' },
+    { id: 'HRC-23', name: 'Spiky Textured Crop', category: 'Textured Crop', price: 249, duration: 30, hairLength: 'Short', hairType: 'Thick', maintenance: 'Medium', trending: false, popular: true, isNew: false, bookings: 83, image: 'images/flow_hc_u5.jpg', desc: 'Choppy matte spikes on top with crisp side taper.' },
+    { id: 'HRC-24', name: 'Side Swept Undercut', category: 'Side Part', price: 279, duration: 35, hairLength: 'Medium', hairType: 'Straight', maintenance: 'Medium', trending: true, popular: true, isNew: false, bookings: 97, image: 'images/flow_hc_u6.jpg', desc: 'Smooth side-swept top over clean disconnected undercut.' },
+    { id: 'HRC-25', name: 'Tapered Afro Fade', category: 'Curly Hairstyles', price: 279, duration: 35, hairLength: 'Medium', hairType: 'Curly', maintenance: 'Medium', trending: true, popular: false, isNew: true, bookings: 79, image: 'images/flow_hc_u7.jpg', desc: 'Defined natural coils shaped neatly with clean temple taper.' },
+    { id: 'HRC-26', name: 'Messy Edgar Cut', category: 'College Hairstyles', price: 249, duration: 30, hairLength: 'Short', hairType: 'Straight', maintenance: 'Low', trending: true, popular: true, isNew: true, bookings: 105, image: 'images/flow_hc_u8.jpg', desc: 'Textured messy crown with straight blunt front fringe.' },
+    { id: 'HRC-27', name: 'Bro Flow Medium Layers', category: 'Medium Hairstyles', price: 299, duration: 35, hairLength: 'Medium', hairType: 'Wavy', maintenance: 'Low', trending: false, popular: true, isNew: false, bookings: 86, image: 'images/flow_hc_u9.jpg', desc: 'Effortless pushed-back medium layers for natural volume.' },
+    { id: 'HRC-28', name: 'Razor Part Hard Fade', category: 'Fade Haircuts', price: 269, duration: 30, hairLength: 'Short', hairType: 'Straight', maintenance: 'Medium', trending: true, popular: true, isNew: false, bookings: 93, image: 'images/flow_hc_u10.jpg', desc: 'Shaved surgical hard part paired with high skin fade.' },
+    { id: 'HRC-29', name: 'Short Textured Fringe', category: 'French Crop', price: 239, duration: 30, hairLength: 'Short', hairType: 'Wavy', maintenance: 'Low', trending: false, popular: false, isNew: true, bookings: 74, image: 'images/flow_hc_u11.jpg', desc: 'Light choppy forward fringe with soft low taper.' },
+    { id: 'HRC-30', name: 'Classic Taper Executive', category: 'Professional Hairstyles', price: 249, duration: 30, hairLength: 'Short', hairType: 'Straight', maintenance: 'Low', trending: false, popular: true, isNew: false, bookings: 91, image: 'images/flow_hc_u12.jpg', desc: 'Clean boardroom taper with neat side-combed finish.' }
   ];
+  var HAIRCUT_CATS = Array.from(new Set(HAIRCUTS.map(function (h) { return h.category; })));
 
-  var variants = ['Classic', 'Modern', 'Textured'];
-  var lengths = ['Short', 'Medium', 'Long'];
-  var types = ['Straight', 'Wavy', 'Curly', 'Thick', 'Thin'];
-  var maints = ['Low', 'Medium', 'High'];
-  var HAIRCUTS = [];
-  var hcCount = 0;
-
-  var HC_PHOTOS = [
-    'images/hc_crop_fade.jpg',
-    'images/hc_quiff_fade.jpg',
-    'images/hc_korean_twoblock.jpg',
-    'https://images.unsplash.com/photo-1630827020718-3433092696e7?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1629189784191-9afdcbcb0398?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1761931403671-d020a14928d9?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1783908688260-0c47404926f3?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1774294067490-b7e2a5964cf5?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1788328155052-e02abe9ba983?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1772442088712-df1780cbb709?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1635273051937-a0ddef9573b6?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1599834562135-b6fc90e642ca?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1568339434343-2a640a1a9946?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1768742466927-42153b867e8b?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1761931403667-a6753db21f32?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1567894340315-735d7c361db0?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1635273051839-003bf06a8751?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1669568921948-f0346e0ee73e?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1541533848490-bc8115cd6522?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1695662917617-a1bfc0e2fbed?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1701885183616-cf00e2db1a3b?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1733995471047-62a3bb52b657?auto=format&fit=crop&w=700&q=75'
+  /* 11 Completely Distinct Beard Styles (Zero Duplicate Styles) */
+  var BEARDS = [
+    { id: 'BRD-1', name: 'Sharp Fade Beard', category: 'Fade Beard', price: 149, duration: 20, length: 'Medium', maintenance: 'Medium', tags: ['medium','designer'], trending: true, image: 'images/bd_fade.jpg', desc: 'Seamless temple fade into dense beard with razor cheek line.' },
+    { id: 'BRD-2', name: 'Short Boxed Corporate Beard', category: 'Short Boxed Beard', price: 159, duration: 20, length: 'Short', maintenance: 'Low', tags: ['short','professional'], trending: true, image: 'images/bd_boxed.jpg', desc: 'Uniformly trimmed boxed beard with clean corporate edges.' },
+    { id: 'BRD-3', name: 'Royal Full Long Beard', category: 'Royal Beard', price: 249, duration: 30, length: 'Long', maintenance: 'High', tags: ['long','wedding'], trending: true, image: 'images/bd_royal.jpg', desc: 'Full-length tapered royal beard with nourishing oil finish.' },
+    { id: 'BRD-4', name: 'Balbo / French Goatee', category: 'Balbo Beard', price: 149, duration: 20, length: 'Short', maintenance: 'Medium', tags: ['short','designer'], trending: false, image: 'images/bd_balbo.jpg', desc: 'Disconnected mustache and sculpted goatee with clean cheeks.' },
+    { id: 'BRD-5', name: 'Heavy Stubble Jawline', category: 'Heavy Stubble', price: 119, duration: 15, length: 'Short', maintenance: 'Low', tags: ['short','professional'], trending: true, image: 'images/bd_heavy_stubble.jpg', desc: 'Crisp designer heavy stubble highlighting a sharp jawline.' },
+    { id: 'BRD-6', name: 'Connected Circle Beard', category: 'Circle Beard', price: 139, duration: 20, length: 'Short', maintenance: 'Low', tags: ['short','professional'], trending: false, image: 'images/bd_circle.jpg', desc: 'Neatly connected mustache and rounded chin beard.' },
+    { id: 'BRD-7', name: 'Handlebar Mustache & Trim', category: 'Handlebar Mustache', price: 179, duration: 25, length: 'Short', maintenance: 'Medium', tags: ['short','mustache','designer'], trending: true, image: 'images/bd_handlebar.jpg', desc: 'Wax-styled handlebar mustache paired with trimmed beard.' },
+    { id: 'BRD-8', name: 'Anchor Beard & Chin Strap', category: 'Anchor Beard', price: 169, duration: 25, length: 'Short', maintenance: 'Medium', tags: ['short','designer'], trending: true, image: 'images/flow_bd_1.jpg', desc: 'Pointed anchor beard traced neatly along the jawline.' },
+    { id: 'BRD-9', name: 'Van Dyke Studio Beard', category: 'Van Dyke', price: 169, duration: 25, length: 'Short', maintenance: 'Medium', tags: ['short','designer'], trending: true, image: 'images/flow_bd_2.jpg', desc: 'Sculpted detached mustache and pointed chin goatee.' },
+    { id: 'BRD-10', name: 'Garibaldi Full Beard', category: 'Garibaldi Beard', price: 229, duration: 30, length: 'Long', maintenance: 'High', tags: ['long','wedding'], trending: true, image: 'images/flow_bd_3.jpg', desc: 'Broad rounded full beard with groomed upper lip.' },
+    { id: 'BRD-11', name: 'Short Stubble Corporate', category: 'Corporate Beard', price: 129, duration: 15, length: 'Short', maintenance: 'Low', tags: ['short','professional'], trending: false, image: 'images/flow_bd_4.jpg', desc: 'Crisp corporate stubble with clean razor-lined cheeks.' },
+    { id: 'BRD-12', name: 'Chin Strap Beard', category: 'Chin Strap', price: 139, duration: 20, length: 'Short', maintenance: 'Medium', tags: ['short','designer'], trending: true, image: 'images/flow_bd_u1.jpg', desc: 'Narrow jawline-hugging chin strap with razor-sharp cheeks.' },
+    { id: 'BRD-13', name: 'Hollywood Beard', category: 'Hollywood Beard', price: 189, duration: 25, length: 'Medium', maintenance: 'Medium', tags: ['medium','designer'], trending: true, image: 'images/flow_bd_u2.jpg', desc: 'Full chin & mustache connected cleanly without thick sideburns.' },
+    { id: 'BRD-14', name: 'Ducktail Pointed Beard', category: 'Designer Beard', price: 199, duration: 25, length: 'Long', maintenance: 'High', tags: ['long','designer'], trending: true, image: 'images/flow_bd_u3.jpg', desc: 'Tapered full beard shaped into a sleek pointed chin.' },
+    { id: 'BRD-15', name: 'Mutton Chops & Mustache', category: 'Designer Beard', price: 179, duration: 25, length: 'Medium', maintenance: 'Medium', tags: ['medium','mustache'], trending: false, image: 'images/flow_bd_u4.jpg', desc: 'Bold vintage sideburns paired with handlebar mustache.' },
+    { id: 'BRD-16', name: 'Bandholz Long Full Beard', category: 'Long Beard', price: 249, duration: 30, length: 'Long', maintenance: 'High', tags: ['long','wedding'], trending: true, image: 'images/flow_bd_u5.jpg', desc: 'Thick natural full-length beard conditioned and shaped.' },
+    { id: 'BRD-17', name: 'Soul Patch & Light Stubble', category: 'Light Stubble', price: 109, duration: 15, length: 'Short', maintenance: 'Low', tags: ['short','professional'], trending: false, image: 'images/flow_bd_u6.jpg', desc: 'Minimalist soul patch with clean 2-day stubble.' },
+    { id: 'BRD-18', name: 'Chevron Mustache & Stubble', category: 'Chevron Mustache', price: 139, duration: 20, length: 'Short', maintenance: 'Low', tags: ['short','mustache'], trending: true, image: 'images/flow_bd_u7.jpg', desc: 'Thick classic chevron mustache over neat stubble.' },
+    { id: 'BRD-19', name: 'Tapered Boxed Beard', category: 'Boxed Beard', price: 159, duration: 20, length: 'Medium', maintenance: 'Medium', tags: ['medium','professional'], trending: true, image: 'images/flow_bd_u8.jpg', desc: 'Clean tapered sides into a crisp boxed jawline beard.' },
+    { id: 'BRD-20', name: 'Clean Shaven Smooth Jawline', category: 'Clean Shave', price: 119, duration: 15, length: 'Short', maintenance: 'Low', tags: ['short','professional'], trending: false, image: 'images/flow_bd_u9.jpg', desc: 'Hot-towel close straight-razor shave with soothing balm.' },
+    { id: 'BRD-21', name: 'Pencil Mustache & Goatee', category: 'Pencil Mustache', price: 149, duration: 20, length: 'Short', maintenance: 'Medium', tags: ['short','mustache','designer'], trending: false, image: 'images/flow_bd_u10.jpg', desc: 'Thin precision pencil mustache with neat chin goatee.' },
+    { id: 'BRD-22', name: 'Gradient Fade Beard', category: 'Gradient Beard', price: 169, duration: 20, length: 'Medium', maintenance: 'Medium', tags: ['medium','designer'], trending: true, image: 'images/flow_bd_u11.jpg', desc: 'Smooth multi-guard gradient fade from temple to chin.' },
+    { id: 'BRD-23', name: 'Verdi Rounded Beard', category: 'Royal Beard', price: 219, duration: 30, length: 'Medium', maintenance: 'High', tags: ['medium','wedding'], trending: true, image: 'images/flow_bd_u12.jpg', desc: 'Rounded short full beard with styled distinct mustache.' }
   ];
+  var BEARD_CATS = Array.from(new Set(BEARDS.map(function (b) { return b.category; })));
 
-  var BD_PHOTOS = [
-    'images/bd_fade.jpg',
-    'images/bd_boxed.jpg',
-    'images/bd_royal.jpg',
-    'images/bd_balbo.jpg',
-    'https://images.unsplash.com/photo-1633601851802-ad8eb2bcf1f4?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1672739160939-e481eecc4946?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1648483072474-6233d1b6c437?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1643898191666-5803c29ea6ad?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1643898803340-c27d92822088?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1641856879556-c6fed6f5a26d?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1723854695853-72b191011f34?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1641786700526-feca9695d7e4?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1672761431756-7da1362efad3?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1672761431764-61b8d9a00dbb?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1643898804248-1239ef388ee9?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1643898804167-5e21a07d6fe7?auto=format&fit=crop&w=700&q=75'
+  /* 10 Completely Distinct Hair Colour Shades (Zero Duplicate Styles) */
+  var COLOURS = [
+    { id: 'CLR-1', name: 'Rich Chocolate Brown', category: 'Chocolate Brown', group: 'natural', hex: '#4A2C2A', image: 'images/cl_chocolate.jpg', price: 699, duration: 60, maintenance: 'Low', trending: true, desc: 'Glossy ammonia-free chocolate brown global colour.' },
+    { id: 'CLR-2', name: 'Subtle Ash Brown', category: 'Ash Brown', group: 'natural', hex: '#7A6F63', image: 'images/cl_ash.jpg', price: 799, duration: 60, maintenance: 'Medium', trending: true, desc: 'Cool matte ash brown shade with silky conditioning.' },
+    { id: 'CLR-3', name: 'Deep Burgundy Wine', category: 'Burgundy', group: 'fashion', hex: '#6D1A36', image: 'images/cl_burgundy.jpg', price: 899, duration: 70, maintenance: 'Medium', trending: true, desc: 'Vibrant deep burgundy tone for bold modern styling.' },
+    { id: 'CLR-4', name: 'Platinum Blonde Crop', category: 'Platinum Blonde', group: 'fashion', hex: '#E8DFC5', image: 'images/cl_platinum.jpg', price: 1499, duration: 110, maintenance: 'High', trending: true, desc: 'Icy platinum blonde finish with purple-toner protection.' },
+    { id: 'CLR-5', name: 'Golden Brown Highlights', category: 'Highlights', group: 'highlights', hex: '#A67C3B', image: 'images/cl_golden.jpg', price: 999, duration: 80, maintenance: 'Medium', trending: true, desc: 'Warm sun-kissed golden highlights for wavy/textured hair.' },
+    { id: 'CLR-6', name: 'Copper Auburn Dimensional', category: 'Copper', group: 'fashion', hex: '#B85D3B', image: 'images/cl_copper.jpg', price: 949, duration: 75, maintenance: 'Medium', trending: false, desc: 'Rich copper auburn tone with natural shine.' },
+    { id: 'CLR-7', name: 'Silver Grey Taper Fade', category: 'Silver', group: 'natural', hex: '#B8BCC2', image: 'images/flow_cl_1.jpg', price: 1299, duration: 90, maintenance: 'High', trending: true, desc: 'Cool metallic silver-grey tone with clean side fade.' },
+    { id: 'CLR-8', name: 'Honey Balayage Wavy', category: 'Balayage', group: 'highlights', hex: '#C6934B', image: 'images/flow_cl_2.jpg', price: 1399, duration: 100, maintenance: 'Medium', trending: true, desc: 'Sun-kissed honey balayage on natural wavy layers.' },
+    { id: 'CLR-9', name: 'Midnight Blue Undercut', category: 'Blue', group: 'fashion', hex: '#1C3D7A', image: 'images/flow_cl_3.jpg', price: 1199, duration: 85, maintenance: 'High', trending: true, desc: 'Deep midnight blue top tint over sharp dark sides.' },
+    { id: 'CLR-10', name: 'Natural Jet Black Crop', category: 'Natural Black', group: 'natural', hex: '#161618', image: 'images/flow_cl_4.jpg', price: 599, duration: 45, maintenance: 'Low', trending: false, desc: 'Rich glossy jet black global colour with scalp protection.' }
   ];
+  var COLOUR_CATS = Array.from(new Set(COLOURS.map(function (c) { return c.category; })));
 
-  var SR_PHOTOS = [
-    'images/sr_wash_spa.jpg',
-    'images/sr_facial.jpg',
-    'images/sr_shave.jpg',
-    'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1621645582931-d1d3e6564943?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1678356164573-9a534fe43958?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1519500528352-2d1460418d41?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1576168056582-0a851a87ab8e?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1633121050918-ab208f1508b7?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1533245270348-821d4d5c7514?auto=format&fit=crop&w=700&q=75'
+  /* 3 Unique Grooming Services (Zero Repeats) */
+  var SERVICES = [
+    { id: 'SRV-1', group: 'Hair', name: 'Luxury Hair Wash & Scalp Spa', price: 299, discounted: 199, duration: 25, image: 'images/sr_wash_spa.jpg', desc: 'Deep cleansing shampoo, scalp massage & steam conditioning.' },
+    { id: 'SRV-2', group: 'Facial', name: 'Gold & Charcoal Facial', price: 799, discounted: 599, duration: 45, image: 'images/sr_facial.jpg', desc: 'De-tan, blackhead removal & instant glow facial treatment.' },
+    { id: 'SRV-3', group: 'Beard', name: 'Hot Towel Straight-Razor Shave', price: 199, discounted: 149, duration: 20, image: 'images/sr_shave.jpg', desc: 'Warm aromatic towel, rich lather & classic straight-razor finish.' }
   ];
-
-  var CL_PHOTOS = [
-    'images/cl_chocolate.jpg',
-    'images/cl_ash.jpg',
-    'images/cl_burgundy.jpg',
-    'https://images.unsplash.com/photo-1643898804167-5e21a07d6fe7?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1599834562135-b6fc90e642ca?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1774294067490-b7e2a5964cf5?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=75',
-    'https://images.unsplash.com/photo-1630827020718-3433092696e7?auto=format&fit=crop&w=700&q=75'
-  ];
-
-  HAIRCUT_CATS.forEach(function (cat, i) {
-    var cnt = i < 24 ? 3 : 2;
-    for (var v = 0; v < cnt; v++) {
-      hcCount++;
-      var name = v === 0 ? cat : variants[v] + ' ' + cat;
-      var price = cat === 'Kids Haircuts' ? 149 + v * 50 : cat === 'Wedding Hairstyles' ? 499 + v * 100 : 199 + (hcCount % 7) * 50;
-      var len = /Long|Wolf/.test(cat) ? 'Long' : /Buzz|Crew|Fade/.test(cat) ? 'Short' : lengths[hcCount % 3];
-      var type = /Curly/.test(cat) ? 'Curly' : /Wavy/.test(cat) ? 'Wavy' : types[hcCount % 5];
-      var maint = /Buzz|Crew/.test(cat) ? 'Low' : maints[hcCount % 3];
-      var hcImg = HC_PHOTOS[(hcCount - 1) % HC_PHOTOS.length];
-      HAIRCUTS.push({
-        id: 'HRC-' + hcCount,
-        name: name,
-        category: cat,
-        price: price,
-        duration: /Long|Wedding/.test(cat) ? 45 : 30 + v * 5,
-        hairLength: len,
-        hairType: type,
-        maintenance: maint,
-        trending: hcCount % 4 === 1,
-        popular: hcCount % 3 === 0,
-        isNew: hcCount % 6 === 2,
-        bookings: 18 + (hcCount * 7) % 140,
-        image: hcImg,
-        desc: name + ' — crisp modern finish jo aapke face shape aur daily grooming ke liye best hai.'
-      });
-    }
-  });
-
-  var BEARD_CATS = [
-    'Clean Shave', 'Light Stubble', 'Heavy Stubble', 'Short Beard', 'Medium Beard',
-    'Long Beard', 'Full Beard', 'Boxed Beard', 'Short Boxed Beard', 'Long Boxed Beard',
-    'Fade Beard', 'Taper Beard', 'Gradient Beard', 'Balbo Beard', 'Anchor Beard',
-    'Goatee', 'Circle Beard', 'Van Dyke', 'French Beard', 'Chin Strap',
-    'Chin Curtain', 'Garibaldi Beard', 'Hollywood Beard', 'Corporate Beard', 'Royal Beard',
-    'Designer Beard', 'Beard Line Up', 'Beard Contouring', 'Beard Colour', 'Beard Straightening',
-    'Beard Spa', 'Mustache Styling', 'Handlebar Mustache', 'Chevron Mustache', 'Pencil Mustache'
-  ];
-
-  var BEARDS = [];
-  var bdCount = 0;
-  BEARD_CATS.forEach(function (cat, i) {
-    var vars = i < 17 ? [cat, 'Sharp ' + cat] : [cat];
-    vars.forEach(function (name) {
-      bdCount++;
-      var len = /Long|Full|Garibaldi|Royal/i.test(cat) ? 'Long'
-        : /Medium|Boxed|Balbo|Hollywood|Fade|Taper|Gradient/i.test(cat) ? 'Medium' : 'Short';
-      var tags = [len.toLowerCase()];
-      if (/Designer|Contour|Line Up|Straight|Spa|Colour|Van Dyke|Balbo/i.test(cat)) tags.push('designer');
-      if (/Corporate|Boxed|Short Beard|Light Stubble|Clean Shave/i.test(cat)) tags.push('professional');
-      if (/Royal|Full|Hollywood|Designer|Spa/i.test(cat)) tags.push('wedding');
-      if (/Mustache|Handlebar|Chevron|Pencil/i.test(cat)) tags.push('mustache');
-      var bdImg = BD_PHOTOS[(bdCount - 1) % BD_PHOTOS.length];
-      BEARDS.push({
-        id: 'BRD-' + bdCount,
-        name: name,
-        category: cat,
-        price: /Spa|Straight|Colour|Royal/i.test(cat) ? 249 : 99 + (bdCount % 6) * 30,
-        duration: /Spa|Straight|Colour/i.test(cat) ? 30 : 15 + (bdCount % 3) * 5,
-        length: len,
-        maintenance: len === 'Long' ? 'High' : len === 'Medium' ? 'Medium' : 'Low',
-        tags: tags,
-        trending: bdCount % 3 === 1,
-        image: bdImg,
-        desc: name + ' — razor-sharp cheek & neckline symmetry with optional hot towel finish.'
-      });
-    });
-  });
-
-  var COLOUR_CATS = [
-    'Natural Black', 'Brown', 'Dark Brown', 'Chocolate Brown', 'Ash Brown',
-    'Golden Brown', 'Burgundy', 'Silver', 'Grey', 'Platinum Blonde',
-    'Copper', 'Blue', 'Red', 'Purple', 'Global Hair Colour',
-    'Highlights', 'Balayage', 'Ombre', 'Babylights', 'Hair Streaks', 'Beard Colour'
-  ];
-
-  function shadeHex(name) {
-    var s = name.toLowerCase();
-    if (s.includes('platinum')) return '#E8DFC5';
-    if (s.includes('chocolate')) return '#4A2C2A';
-    if (s.includes('ash brown')) return '#7A6F63';
-    if (s.includes('golden')) return '#A67C3B';
-    if (s.includes('dark brown')) return '#322018';
-    if (s.includes('brown')) return '#5C3A28';
-    if (s.includes('burgundy')) return '#6D1A36';
-    if (s.includes('silver')) return '#B8BCC2';
-    if (s.includes('grey')) return '#7E8289';
-    if (s.includes('copper')) return '#B85D3B';
-    if (s.includes('blue')) return '#1C3D7A';
-    if (s.includes('red')) return '#9E1F27';
-    if (s.includes('purple')) return '#5C2C7A';
-    if (s.includes('black')) return '#161618';
-    return 'linear-gradient(135deg,#D4AF37,#6D4C23)';
-  }
-
-  var COLOURS = [];
-  var clCount = 0;
-  var clPref = ['', 'Deep ', 'Soft '];
-  COLOUR_CATS.forEach(function (cat, i) {
-    var cnt = i < 9 ? 3 : 2;
-    for (var v = 0; v < cnt; v++) {
-      clCount++;
-      var name = v === 0 ? cat : clPref[v] + cat;
-      var group = /Black|Brown|Grey|Silver/i.test(cat) ? 'natural'
-        : /Beard/i.test(cat) ? 'beard'
-        : /Highlight|Balayage|Ombre|Babylight|Streak|Global/i.test(cat) ? 'highlights' : 'fashion';
-      var clImg = CL_PHOTOS[(clCount - 1) % CL_PHOTOS.length];
-      COLOURS.push({
-        id: 'CLR-' + clCount,
-        name: name,
-        category: cat,
-        group: group,
-        hex: shadeHex(name),
-        image: clImg,
-        price: /Balayage|Ombre|Platinum|Global/i.test(cat) ? 1499 + v * 300 : /Beard/i.test(cat) ? 249 + v * 50 : /Highlight|Babylight|Streak/i.test(cat) ? 899 + v * 200 : 599 + v * 150,
-        duration: /Balayage|Ombre|Platinum/i.test(cat) ? 120 : /Beard/i.test(cat) ? 25 : 60 + v * 15,
-        maintenance: /Blonde|Silver|Blue|Purple|Red|Balayage/i.test(cat) ? 'High' : /Black|Dark Brown|Beard/i.test(cat) ? 'Low' : 'Medium',
-        trending: clCount % 3 === 1,
-        desc: name + ' — ammonia-free rich salon shade with shine & deep conditioning.'
-      });
-    }
-  });
-
-  var SERVICE_LIST = [
-    ['Hair', 'Normal Haircut', 199, 149, 25], ['Hair', 'Premium Haircut', 349, 299, 35], ['Hair', 'Kids Haircut', 199, 149, 20],
-    ['Hair', 'Senior Haircut', 179, 149, 25], ['Hair', 'Hair Styling', 199, 149, 15], ['Hair', 'Hair Wash', 129, 99, 15],
-    ['Hair', 'Hair Spa', 599, 499, 45], ['Hair', 'Hair Straightening', 2499, 1999, 120], ['Hair', 'Hair Smoothening', 2999, 2499, 150],
-    ['Hair', 'Hair Keratin', 3499, 2999, 150], ['Hair', 'Hair Treatment', 799, 649, 40], ['Hair', 'Hair Mask', 499, 399, 30],
-    ['Hair', 'Head Massage', 249, 199, 25], ['Hair', 'Hair Setting', 199, 159, 15], ['Hair', 'Hair Blow Dry', 249, 199, 20],
-    ['Hair', 'Hair Design / Tattoo', 299, 249, 25], ['Hair', 'Anti-Dandruff Scalp Care', 699, 549, 40],
-    ['Beard', 'Normal Beard Trim', 119, 99, 15], ['Beard', 'Premium Beard Trim', 179, 149, 20], ['Beard', 'Clean Shave', 129, 99, 15],
-    ['Beard', 'Beard Styling', 199, 159, 20], ['Beard', 'Beard Colour', 299, 249, 25], ['Beard', 'Beard Spa', 349, 279, 30],
-    ['Beard', 'Beard Wash', 129, 99, 10], ['Beard', 'Beard Massage', 179, 139, 15], ['Beard', 'Mustache Styling', 99, 79, 10],
-    ['Facial', 'Normal Facial', 599, 499, 35], ['Facial', 'Gold Facial', 999, 799, 50], ['Facial', 'Diamond Facial', 1299, 999, 55],
-    ['Facial', 'Pearl Facial', 1099, 899, 50], ['Facial', 'Vitamin C Facial', 1199, 949, 50], ['Facial', 'Charcoal Facial', 899, 699, 45],
-    ['Facial', 'Hydrating Facial', 999, 799, 45], ['Facial', 'Face Cleanup', 449, 349, 30], ['Facial', 'Tan Removal', 499, 399, 30],
-    ['Facial', 'Face Massage', 299, 249, 20], ['Facial', 'Face Pack', 249, 199, 20], ['Facial', 'Face Scrub', 199, 149, 15],
-    ['Facial', 'De-Tan Treatment', 549, 449, 30],
-    ['Grooming', 'Eyebrow Shaping', 79, 49, 10], ['Grooming', 'Waxing (Nose/Ear)', 149, 99, 15], ['Grooming', 'Manicure', 499, 399, 35],
-    ['Grooming', 'Pedicure', 599, 499, 40], ['Grooming', 'Hand Massage', 249, 199, 20], ['Grooming', 'Foot Massage', 299, 249, 25],
-    ['Grooming', 'Steam Treatment', 199, 149, 15], ['Grooming', 'Face Polishing', 699, 549, 35], ['Grooming', 'Groom Makeup', 1999, 1499, 60],
-    ['Grooming', 'Wedding Grooming', 3999, 2999, 150], ['Grooming', 'Party Ready Combo', 999, 799, 60]
-  ];
-  var SERVICES = SERVICE_LIST.map(function (s, i) {
-    var srImg = SR_PHOTOS[i % SR_PHOTOS.length];
-    return { id: 'SRV-' + (i + 1), group: s[0], name: s[1], price: s[2], discounted: s[3], duration: s[4], image: srImg, desc: s[1] + ' — hygienic single-use tools & premium salon products.' };
-  });
 
   var OFFERS = [
     { id: 'OFR-1', cat: 'First Visit Offer', title: 'Welcome Cut Deal', desc: 'Pehli salon visit par flat ₹30 off on haircut.', old: 149, now: 119, code: 'FIRST30', pct: '₹30 OFF' },

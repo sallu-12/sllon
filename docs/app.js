@@ -4,9 +4,9 @@
 
   var S = {
     page: 'home',
-    hc: { tab: 'all', page: 1, perPage: 12, cat: 'all', len: 'all', type: 'all', maint: 'all', price: 0, q: '', cmp: [], uniqueOnly: true },
-    bd: { tag: 'all', page: 1, perPage: 12, q: '' },
-    cl: { group: 'all', page: 1, perPage: 12, q: '' },
+    hc: { tab: 'all', page: 1, perPage: 35, cat: 'all', len: 'all', type: 'all', maint: 'all', price: 0, q: '', cmp: [], uniqueOnly: true },
+    bd: { tag: 'all', page: 1, perPage: 25, q: '' },
+    cl: { group: 'all', page: 1, perPage: 21, q: '' },
     sr: { group: 'all', q: '' },
     customImgs: load('rc_custom_imgs', {}),
     favHC: load('rc_fav_hc', []),
@@ -136,9 +136,18 @@
       '</div>';
     }).join('');
 
-    $('home-trending-hc').innerHTML = D.haircuts.filter(function (x) { return x.trending; }).slice(0, 4).map(hcCardHtml).join('');
-    $('home-popular-bd').innerHTML = D.beards.slice(0, 4).map(bdCardHtml).join('');
-    $('home-services').innerHTML = D.services.slice(0, 4).map(function (s) {
+    var seenH = {};
+    $('home-trending-hc').innerHTML = D.haircuts.filter(function (x) {
+      if (!x.trending || seenH[x.image]) return false; seenH[x.image] = true; return true;
+    }).slice(0, 4).map(hcCardHtml).join('');
+    var seenB = {};
+    $('home-popular-bd').innerHTML = D.beards.filter(function (x) {
+      if (seenB[x.image]) return false; seenB[x.image] = true; return true;
+    }).slice(0, 4).map(bdCardHtml).join('');
+    var seenS = {};
+    $('home-services').innerHTML = D.services.filter(function (x) {
+      if (seenS[x.image]) return false; seenS[x.image] = true; return true;
+    }).slice(0, 4).map(function (s) {
       return '<div class="style-card">' +
         '<div class="style-thumb"><span class="thumb-badge">' + esc(s.group) + '</span><img class="card-photo" loading="lazy" src="' + s.image + '" alt="' + esc(s.name) + '"></div>' +
         '<div class="style-body"><h4>' + esc(s.name) + '</h4><div class="style-meta">' + s.duration + ' min</div>' +
@@ -221,7 +230,19 @@
     $('hc-grid').innerHTML = shown.length ? shown.map(hcCardHtml).join('') : '<div class="phase-placeholder" style="grid-column:1/-1;">Koi haircut nahi mila. Filters reset karein.</div>';
     $('hc-more').style.display = shown.length < list.length ? 'inline-flex' : 'none';
   };
-  window.setHcTab = function (t) { S.hc.tab = t; document.querySelectorAll('[data-hc-tab]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-hc-tab') === t); }); renderHaircuts(true); };
+  window.setHcTab = function (t) {
+    S.hc.tab = t;
+    if (t === 'all') {
+      S.hc.cat = 'all'; S.hc.len = 'all'; S.hc.type = 'all'; S.hc.maint = 'all'; S.hc.price = 0;
+      if ($('hc-category')) $('hc-category').value = 'all';
+      if ($('hc-length')) $('hc-length').value = 'all';
+      if ($('hc-type')) $('hc-type').value = 'all';
+      if ($('hc-maint')) $('hc-maint').value = 'all';
+      if ($('hc-price')) $('hc-price').value = '0';
+    }
+    document.querySelectorAll('[data-hc-tab]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-hc-tab') === t); });
+    renderHaircuts(true);
+  };
   window.hcFilterChange = function () {
     S.hc.cat = $('hc-category').value; S.hc.len = $('hc-length').value;
     S.hc.type = $('hc-type').value; S.hc.maint = $('hc-maint').value; S.hc.price = Number($('hc-price').value);
@@ -291,6 +312,10 @@
       if (S.bd.tag !== 'all') return it.tags.indexOf(S.bd.tag) !== -1;
       return true;
     });
+    if (!q && S.bd.tag === 'all') {
+      var seenBD = {};
+      list = list.filter(function (it) { var src = getPhoto('bd', it); if (seenBD[src]) return false; seenBD[src] = true; return true; });
+    }
     var shown = list.slice(0, S.bd.page * S.bd.perPage);
     $('bd-total').textContent = list.length + ' Styles';
     $('bd-grid').innerHTML = shown.length ? shown.map(bdCardHtml).join('') : '<div class="phase-placeholder" style="grid-column:1/-1;">Koi beard style nahi mila.</div>';
@@ -318,6 +343,10 @@
       if (S.cl.group !== 'all') return it.group === S.cl.group;
       return true;
     });
+    if (!q && S.cl.group === 'all') {
+      var seenCL = {};
+      list = list.filter(function (it) { var src = getPhoto('cl', it); if (seenCL[src]) return false; seenCL[src] = true; return true; });
+    }
     var shown = list.slice(0, S.cl.page * S.cl.perPage);
     $('cl-total').textContent = list.length + ' Shades';
     $('cl-grid').innerHTML = shown.map(function (it) {
@@ -333,7 +362,7 @@
           '<h4>' + esc(it.name) + '</h4>' +
           '<div class="style-meta">' + it.duration + ' min · Maint: ' + it.maintenance + '</div>' +
           '<div class="style-foot"><span class="style-price">₹' + it.price + '+</span>' +
-          '<button class="btn btn-gold btn-sm" onclick="toast(\'' + esc(it.name) + ' selected!\');navigate(\'booking\')">Book</button></div>' +
+          '<div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" style="padding:6px 9px;" onclick="openDetail(\'cl\',\'' + it.id + '\')">View</button><button class="btn btn-gold btn-sm" onclick="toast(\'' + esc(it.name) + ' selected!\');navigate(\'booking\')">Book</button></div></div>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -365,25 +394,77 @@
   };
   window.setSrGroup = function (g) { S.sr.group = g; document.querySelectorAll('[data-sr-group]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-sr-group') === g); }); renderServices(); };
 
-  /* ---- DETAIL MODAL ---- */
+  /* ---- DETAIL MODAL (Same Style Front / Side / Back) ---- */
+  function getAnglePhoto(type, it, angle) {
+    var customAngle = S.customImgs[type + ':' + it.id + ':' + angle];
+    if (customAngle) return customAngle;
+    if (angle === 'side' && it.sideImage) return it.sideImage;
+    if (angle === 'back' && it.backImage) return it.backImage;
+    return getPhoto(type, it);
+  }
+  function hasRealAngle(type, it, angle) {
+    if (angle === 'front') return true;
+    if (S.customImgs[type + ':' + it.id + ':' + angle]) return true;
+    if (angle === 'side' && it.sideImage) return true;
+    if (angle === 'back' && it.backImage) return true;
+    return false;
+  }
+
+  function applyAngleFraming(img, angle, hasCustom) {
+    if (!img) return;
+    img.style.transition = 'transform 0.35s ease, transform-origin 0.35s ease';
+    if (hasCustom || angle === 'front') {
+      img.style.transformOrigin = '50% 15%';
+      img.style.transform = 'scale(1)';
+    } else if (angle === 'side') {
+      img.style.transformOrigin = '10% 24%';
+      img.style.transform = 'scale(1.68)';
+    } else {
+      img.style.transformOrigin = '90% 18%';
+      img.style.transform = 'scale(1.68)';
+    }
+    var stage = img.parentNode;
+    if (stage) {
+      var tag = stage.querySelector('.angle-pill');
+      if (!tag) {
+        tag = document.createElement('span');
+        tag.className = 'thumb-badge angle-pill';
+        stage.appendChild(tag);
+      }
+      tag.textContent = angle === 'front' ? 'Front View' : angle === 'side' ? 'Side Detail' : 'Back / Crown Detail';
+    }
+  }
+
   window.openDetail = function (type, id) {
-    var it = type === 'hc' ? D.haircuts.find(function (x) { return x.id === id; }) : D.beards.find(function (x) { return x.id === id; });
+    var list = type === 'hc' ? D.haircuts : type === 'bd' ? D.beards : type === 'cl' ? D.colours : D.services;
+    var it = list.find(function (x) { return x.id === id; });
     if (!it) return;
     S.currentDetail = { type: type, item: it };
     $('det-title').textContent = it.name;
     var stage = $('det-modal').querySelector('.preview-stage');
-    stage.innerHTML = '<img src="' + getPhoto(type, it) + '" alt="' + esc(it.name) + '">';
+    stage.innerHTML = '<img src="' + getAnglePhoto(type, it, 'front') + '" alt="' + esc(it.name) + '">';
+    applyAngleFraming(stage.querySelector('img'), 'front', false);
     $('det-desc').textContent = it.desc;
-    $('det-meta').innerHTML = '<span class="meta-pill">₹' + it.price + '</span><span class="meta-pill">' + it.duration + ' min</span><span class="meta-pill">' + (it.hairLength || it.length) + '</span><span class="meta-pill">Maint: ' + it.maintenance + '</span>';
-    $('det-views').innerHTML = type === 'hc'
-      ? '<button class="chip active" onclick="switchDetView(this,\'Front View\')">Front</button><button class="chip" onclick="switchDetView(this,\'Side View\')">Side</button><button class="chip" onclick="switchDetView(this,\'Back View\')">Back</button>'
-      : '<button class="chip active" onclick="switchDetView(this,\'Front View\')">Front</button><button class="chip" onclick="switchDetView(this,\'Side View\')">Side</button>';
+    $('det-meta').innerHTML = '<span class="meta-pill">₹' + (it.price || it.discounted) + '</span><span class="meta-pill">' + it.duration + ' min</span>' +
+      ((it.hairLength || it.length) ? '<span class="meta-pill">' + (it.hairLength || it.length) + '</span>' : '') +
+      (it.maintenance ? '<span class="meta-pill">Maint: ' + it.maintenance + '</span>' : '');
+    $('det-views').innerHTML =
+      '<button class="chip active" onclick="switchDetView(this,\'front\')">Front</button>' +
+      '<button class="chip" onclick="switchDetView(this,\'side\')">Side</button>' +
+      '<button class="chip" onclick="switchDetView(this,\'back\')">Back</button>';
     $('det-modal').classList.add('open');
   };
-  window.switchDetView = function (btn, lbl) {
+  window.switchDetView = function (btn, angle) {
     btn.parentNode.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
     btn.classList.add('active');
-    toast(lbl + ' preview active');
+    if (!S.currentDetail) return;
+    var t = S.currentDetail.type, it = S.currentDetail.item;
+    var hasReal = hasRealAngle(t, it, angle);
+    var img = $('det-modal').querySelector('.preview-stage img');
+    if (img) {
+      img.src = getAnglePhoto(t, it, angle);
+      applyAngleFraming(img, angle, hasReal);
+    }
   };
   window.pickForCombo = function (type, id) {
     if (type === 'hc') S.combo.hc = D.haircuts.find(function (x) { return x.id === id; });
